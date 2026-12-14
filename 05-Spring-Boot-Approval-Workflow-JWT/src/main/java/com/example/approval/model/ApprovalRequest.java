@@ -1,22 +1,25 @@
 package com.example.approval.model;
 
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
+import org.springframework.data.mongodb.core.mapping.FieldType;
+
 import com.example.approval.model.enums.ActorRole;
 import com.example.approval.model.enums.DecisionOutcome;
 import com.example.approval.model.enums.HistoryAction;
 import com.example.approval.model.enums.RequestCategory;
 import com.example.approval.model.enums.RequestPriority;
 import com.example.approval.model.enums.RequestStatus;
-import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.index.Indexed;
-import org.springframework.data.mongodb.core.mapping.Document;
-import org.springframework.data.mongodb.core.mapping.Field;
-import org.springframework.data.mongodb.core.mapping.FieldType;
 
 /**
  * Maps to the "requests" collection.

@@ -1,5 +1,8 @@
 package com.example.approval.mapper;
 
+import java.util.List;
+import java.util.Objects;
+
 import com.example.approval.dto.request.DecisionResponseDto;
 import com.example.approval.dto.request.HistoryEntryResponseDto;
 import com.example.approval.dto.request.RequestActorDto;
@@ -8,8 +11,6 @@ import com.example.approval.dto.request.SlaResponseDto;
 import com.example.approval.dto.user.UserResponseDto;
 import com.example.approval.model.ApprovalRequest;
 import com.example.approval.model.User;
-import java.util.List;
-import java.util.Objects;
 
 /** Converts MongoDB documents (model) into safe API responses (dto). */
 public final class DtoMapper {
