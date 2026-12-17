@@ -1,5 +1,11 @@
 package com.example.approval.service;
 
+import java.time.Instant;
+import java.util.Comparator;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
 import com.example.approval.dto.common.PageResponseDto;
 import com.example.approval.dto.user.UpdateUserRequestDto;
 import com.example.approval.dto.user.UpdateUserStatusDto;
@@ -9,10 +15,6 @@ import com.example.approval.exception.ResourceNotFoundException;
 import com.example.approval.mapper.DtoMapper;
 import com.example.approval.model.User;
 import com.example.approval.repository.UserRepository;
-import java.time.Instant;
-import java.util.Comparator;
-import java.util.List;
-import org.springframework.stereotype.Service;
 
 @Service
 public class UserService {

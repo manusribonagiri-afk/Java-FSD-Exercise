@@ -1,10 +1,11 @@
 package com.example.approval.security;
 
-import com.example.approval.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+
+import com.example.approval.repository.UserRepository;
 
 /** Loads users from MongoDB for login (by email) and for the JWT filter (by id). */
 @Service

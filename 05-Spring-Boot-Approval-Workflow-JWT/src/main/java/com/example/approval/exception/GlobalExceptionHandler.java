@@ -1,10 +1,9 @@
 package com.example.approval.exception;
 
-import com.example.approval.dto.common.ApiErrorResponse;
-import jakarta.servlet.http.HttpServletRequest;
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
+
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,6 +21,10 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+
+import com.example.approval.dto.common.ApiErrorResponse;
+
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * Turns every exception into the same ApiErrorResponse JSON shape.
@@ -114,7 +117,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     public ResponseEntity<ApiErrorResponse> methodNotAllowed(HttpRequestMethodNotSupportedException e,
-    HttpServletRequest req) {
+                                                            HttpServletRequest req) {
         return build(HttpStatus.METHOD_NOT_ALLOWED, e.getMessage(), req, Map.of());
     }
 
@@ -124,7 +127,7 @@ public class GlobalExceptionHandler {
     }
 
     private ResponseEntity<ApiErrorResponse> build(HttpStatus status, String message, HttpServletRequest req,
-    Map<String, String> errors) {
+                                                Map<String, String> errors) {
         ApiErrorResponse body = new ApiErrorResponse(
                 false, message, status.value(), req.getRequestURI(), Instant.now(), errors);
         return ResponseEntity.status(status).body(body);

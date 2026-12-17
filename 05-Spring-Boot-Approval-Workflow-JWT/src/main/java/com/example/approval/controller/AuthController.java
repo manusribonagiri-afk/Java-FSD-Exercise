@@ -39,7 +39,7 @@ public class AuthController {
     private final boolean secureCookie;
 
     public AuthController(AuthService authService, JwtService jwtService,
-    @Value("${app.cookie.secure:false}") boolean secureCookie) {
+                          @Value("${app.cookie.secure:false}") boolean secureCookie) {
         this.authService = authService;
         this.jwtService = jwtService;
         this.secureCookie = secureCookie;

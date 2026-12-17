@@ -1,11 +1,13 @@
 package com.example.approval.security;
 
-import com.example.approval.model.User;
 import java.util.Collection;
 import java.util.List;
+
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+
+import com.example.approval.model.User;
 
 /** Wraps our User document so Spring Security can use it. Role ADMIN becomes authority ROLE_ADMIN. */
 public class UserPrincipal implements UserDetails {

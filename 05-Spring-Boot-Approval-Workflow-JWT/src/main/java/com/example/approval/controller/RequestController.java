@@ -43,7 +43,7 @@ public class RequestController {
 
     @PostMapping
     public ResponseEntity<ApiResponse<RequestResponseDto>> create(@Valid @RequestBody CreateRequestDto dto,
-    @AuthenticationPrincipal UserPrincipal principal) {
+                                                                  @AuthenticationPrincipal UserPrincipal principal) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.success("Request created", requestService.create(dto, principal)));
     }
@@ -65,49 +65,49 @@ public class RequestController {
 
     @GetMapping("/by-user/{userId}")
     public ApiResponse<PageResponseDto<RequestResponseDto>> byUser(@PathVariable String userId,
-    @RequestParam(defaultValue = "0") Integer page,
-    @RequestParam(defaultValue = "20") Integer size,
-    @AuthenticationPrincipal UserPrincipal principal) {
+                                                                  @RequestParam(defaultValue = "0") Integer page,
+                                                                  @RequestParam(defaultValue = "20") Integer size,
+                                                                  @AuthenticationPrincipal UserPrincipal principal) {
         return ApiResponse.success("User requests fetched", requestService.byUser(userId, principal, page, size));
     }
 
     @GetMapping("/{id}")
     public ApiResponse<RequestResponseDto> get(@PathVariable String id,
-    @AuthenticationPrincipal UserPrincipal principal) {
+                                               @AuthenticationPrincipal UserPrincipal principal) {
         return ApiResponse.success("Request fetched", requestService.getDto(id, principal));
     }
 
     @PutMapping("/{id}")
     public ApiResponse<RequestResponseDto> update(@PathVariable String id,
-    @Valid @RequestBody UpdateRequestDto dto,
-    @AuthenticationPrincipal UserPrincipal principal) {
+                                                  @Valid @RequestBody UpdateRequestDto dto,
+                                                  @AuthenticationPrincipal UserPrincipal principal) {
         return ApiResponse.success("Request updated", requestService.update(id, dto, principal));
     }
 
     @PostMapping("/{id}/submit")
     public ApiResponse<RequestResponseDto> submit(@PathVariable String id,
-    @AuthenticationPrincipal UserPrincipal principal) {
+                                                  @AuthenticationPrincipal UserPrincipal principal) {
         return ApiResponse.success("Request submitted", requestService.submit(id, principal));
     }
 
     @PatchMapping("/{id}/assign/{reviewerId}")
     public ApiResponse<RequestResponseDto> assign(@PathVariable String id,
-    @PathVariable String reviewerId,
-    @AuthenticationPrincipal UserPrincipal principal) {
+                                                  @PathVariable String reviewerId,
+                                                  @AuthenticationPrincipal UserPrincipal principal) {
         return ApiResponse.success("Reviewer assigned", requestService.assign(id, reviewerId, principal));
     }
 
     @PostMapping("/{id}/approve")
     public ApiResponse<RequestResponseDto> approve(@PathVariable String id,
-    @Valid @RequestBody(required = false) RequestDecisionDto dto,
-    @AuthenticationPrincipal UserPrincipal principal) {
+                                                   @Valid @RequestBody(required = false) RequestDecisionDto dto,
+                                                   @AuthenticationPrincipal UserPrincipal principal) {
         return ApiResponse.success("Request approved", requestService.decide(id, dto, principal, true));
     }
 
     @PostMapping("/{id}/reject")
     public ApiResponse<RequestResponseDto> reject(@PathVariable String id,
-    @Valid @RequestBody(required = false) RequestDecisionDto dto,
-    @AuthenticationPrincipal UserPrincipal principal) {
+                                                  @Valid @RequestBody(required = false) RequestDecisionDto dto,
+                                                  @AuthenticationPrincipal UserPrincipal principal) {
         return ApiResponse.success("Request rejected", requestService.decide(id, dto, principal, false));
     }
 
@@ -119,20 +119,20 @@ public class RequestController {
 
     @PostMapping("/{id}/close")
     public ApiResponse<RequestResponseDto> close(@PathVariable String id,
-    @AuthenticationPrincipal UserPrincipal principal) {
+                                                 @AuthenticationPrincipal UserPrincipal principal) {
         return ApiResponse.success("Request closed", requestService.close(id, principal));
     }
 
     @PostMapping("/{id}/archive")
     public ApiResponse<RequestResponseDto> archive(@PathVariable String id,
-    @AuthenticationPrincipal UserPrincipal principal) {
+                                                   @AuthenticationPrincipal UserPrincipal principal) {
         return ApiResponse.success("Request archived", requestService.archive(id, principal));
     }
 
     /** Soft delete (DRAFT only). */
     @DeleteMapping("/{id}")
     public ApiResponse<String> delete(@PathVariable String id,
-    @AuthenticationPrincipal UserPrincipal principal) {
+                                      @AuthenticationPrincipal UserPrincipal principal) {
         requestService.softDelete(id, principal);
         return ApiResponse.success("Request soft-deleted", id);
     }
