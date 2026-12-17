@@ -69,7 +69,8 @@ throws Exception {
                                 "/v3/api-docs/**",
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
-                                "/error")
+                                "/error",
+                                "/")
                         .permitAll()
                         .anyRequest().authenticated())
                 // Errors raised inside the filter chain happen before any controller runs, so
